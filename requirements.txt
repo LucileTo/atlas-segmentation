@@ -1,21 +1,6 @@
-# Core deep learning framework
-
-torch>=2.0.0
-
-
-
-# Medical Open Network for AI
-
-monai>=1.3.0
-
-
-
-# Required by MONAI for reading and writing NIfTI (.nii / .nii.gz) files
-
-nibabel>=4.0.0
-
-
-
-# Fundamental array operations
-
-numpy>=1.22.0
+torch
+monai
+nibabel
+numpy
+streamlit
+matplotlib

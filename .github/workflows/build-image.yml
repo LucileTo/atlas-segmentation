@@ -41,6 +41,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Free disk space on the runner (the image is about 3 GB and Trivy copies it once more)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
 

@@ -4,6 +4,10 @@ address = "0.0.0.0"
 headless = true
 maxUploadSize = 200
 enableXsrfProtection = true
+# Serves app/static (fonts, icon): nothing is loaded from a third-party CDN
+enableStaticServing = true
+# No hot reload in production (also avoids the watcher crawling PyTorch modules)
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false
@@ -11,3 +15,39 @@ gatherUsageStats = false
 [client]
 toolbarMode = "minimal"
 showErrorDetails = false
+
+# Dark "reading room" theme, as in radiology viewers (OHIF, 3D Slicer).
+# Fonts are self-hosted: no visitor IP address is sent to Google Fonts or any other CDN.
+[theme]
+base = "dark"
+primaryColor = "#4FA3E0"
+backgroundColor = "#0E1320"
+secondaryBackgroundColor = "#182033"
+textColor = "#E4E9F2"
+borderColor = "#27324A"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "6px"
+baseFontSize = 15
+font = "IBM Plex Sans, system-ui, sans-serif"
+headingFont = "IBM Plex Sans, system-ui, sans-serif"
+linkColor = "#7DBCEB"
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-400-normal.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-500-normal.woff2"
+weight = 500
+
+[[theme.fontFaces]]
+family = "IBM Plex Sans"
+url = "app/static/fonts/ibm-plex-sans-latin-600-normal.woff2"
+weight = 600
+
+[theme.sidebar]
+backgroundColor = "#121929"
+secondaryBackgroundColor = "#1A2338"

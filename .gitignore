@@ -10,3 +10,4 @@ im0.nii.gz
 *.pth
 *.pt
 data/
+__pycache__/

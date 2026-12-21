@@ -19,6 +19,7 @@ RUN pip install -r requirements.txt
 
 COPY app.py fetch_weights.py start.sh ./
 COPY .streamlit/ /app/.streamlit/
+COPY static/ /app/static/
 
 # Non-root user
 RUN useradd --create-home --uid 10001 appuser && chmod +x /app/start.sh

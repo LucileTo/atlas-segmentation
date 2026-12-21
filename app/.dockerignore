@@ -1,0 +1,8 @@
+**/*.nii
+**/*.nii.gz
+**/*.dcm
+**/*.zip
+**/*.pth
+**/*.pt
+**/data/
+**/__pycache__/

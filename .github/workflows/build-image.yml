@@ -1,5 +1,8 @@
-# Build the inference image, list its components (SBOM), scan it with Trivy, then publish it on GHCR.
-# The image contains neither weights nor data. It is only published if the scan finds no fixable CRITICAL vulnerability.
+# Build the inference image, list its components (SBOM), scan it with Trivy, then push it to the private
+# Azure Container Registry. The image contains neither weights nor data. It is only pushed if the scan finds
+# no fixable CRITICAL vulnerability.
+# No secret: GitHub proves its identity to Entra ID with a short-lived OIDC token (only for the main branch of
+# this repository); the federated identity id-atlas-github can only push to this registry (AcrPush).
 # Every action is pinned to a commit SHA (supply-chain security): a moved tag cannot change what runs here.
 # Trivy: trivy-action 0.35.0 (immutable release) and Trivy v0.69.3, outside the versions compromised in
 # March 2026 (GHSA-69fq-xp46-6x23 / CVE-2026-33634).
@@ -13,14 +16,19 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write   # OIDC token exchanged with Entra ID (no stored credential)
 
 concurrency:
   group: build-image
   cancel-in-progress: true
 
 env:
-  IMAGE: ghcr.io/lucileto/atlas-app
+  REGISTRY: acratlaslt01
+  IMAGE: acratlaslt01.azurecr.io/atlas-app
+  # Identifiers, not secrets
+  AZURE_CLIENT_ID: cc93da1f-f4c8-4f6f-a38c-3b1e4da8c47c
+  AZURE_TENANT_ID: 6d35f1a9-83b8-4042-9dee-eac189f134dd
+  AZURE_SUBSCRIPTION_ID: 25331783-172b-4393-9fe5-78c68a4e0ac3
   TRIVY_VERSION: v0.69.3
 
 jobs:
@@ -74,12 +82,15 @@ jobs:
           format: table
           exit-code: "1"
 
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
+      - name: Sign in to Azure with OIDC (no secret)
+        uses: azure/login@a457da9ea143d694b1b9c7c869ebb04ebe844ef5 # v2.3.0
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Log in to the Azure Container Registry with that identity
+        run: az acr login --name "$REGISTRY"
 
       - name: Publish the image (tagged with the commit SHA)
         run: docker push "$IMAGE:$GITHUB_SHA"

@@ -100,8 +100,16 @@ def load_predictor():
         verbose=False,
         allow_tqdm=False,
     )
-    predictor.initialize_from_trained_model_folder(str(folder), use_folds=folds,
-                                                   checkpoint_name=CHECKPOINT_NAME)
+    # Since PyTorch 2.6, torch.load only accepts plain weights by default; nnU-Net 2.5.1 checkpoints also
+    # hold training metadata, so full loading is allowed here, and only here. This is safe because the only
+    # checkpoint ever loaded is the one fetch_weights.py downloaded from our private storage and verified
+    # against the SHA-256 committed in the repository (CVE-2025-32434 concerns untrusted files).
+    os.environ["TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD"] = "1"
+    try:
+        predictor.initialize_from_trained_model_folder(str(folder), use_folds=folds,
+                                                       checkpoint_name=CHECKPOINT_NAME)
+    finally:
+        os.environ.pop("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", None)
     # One inference at a time: a 3D volume uses several GB of RAM on CPU.
     return predictor, folds, threading.Lock()
 

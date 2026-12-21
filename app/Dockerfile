@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MODEL_ROOT=/home/appuser/model
 
 # CPU-only PyTorch (no CUDA libraries, several GB smaller)
-RUN pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+RUN pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
 
 WORKDIR /app
 COPY requirements.txt .

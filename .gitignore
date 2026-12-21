@@ -1,3 +1,12 @@
 best_segresnet_2d.pth
 lb0.nii.gz
 im0.nii.gz
+
+# Medical images, data and model weights never go into git
+*.nii
+*.nii.gz
+*.dcm
+*.zip
+*.pth
+*.pt
+data/

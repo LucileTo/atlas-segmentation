@@ -33,6 +33,17 @@ az ad sp show --id $APP_ID -o none 2>/dev/null || az ad sp create --id $APP_ID -
 SP_ID=$(az ad sp show --id $APP_ID --query id -o tsv)
 az ad sp update --id $APP_ID --set appRoleAssignmentRequired=true
 
+echo "== Admin consent for the whole directory, limited to openid, profile and email (sign-in only)"
+# Without it, guests cannot consent themselves to an unverified app ("Need admin approval").
+# az ad app permission admin-consent fails in Cloud Shell (legacy endpoint), so the grant is created with Graph.
+az ad app update --id $APP_ID --required-resource-accesses '[{"resourceAppId":"00000003-0000-0000-c000-000000000000","resourceAccess":[{"id":"37f7f235-527c-4136-accd-4a02d197296e","type":"Scope"},{"id":"14dad69e-099b-42c9-810b-d002981feec1","type":"Scope"},{"id":"64a6cdd6-aab1-4aaf-94b8-3cc8405e90d0","type":"Scope"}]}]'
+GRAPH_SP=$(az ad sp show --id 00000003-0000-0000-c000-000000000000 --query id -o tsv)
+if ! az rest --method get --url "https://graph.microsoft.com/v1.0/oauth2PermissionGrants?\$filter=clientId eq '$SP_ID'" \
+     --query "value[?consentType=='AllPrincipals'] | length(@)" -o tsv | grep -q '^[1-9]'; then
+  az rest --method post --url https://graph.microsoft.com/v1.0/oauth2PermissionGrants \
+    --body "{\"clientId\":\"$SP_ID\",\"consentType\":\"AllPrincipals\",\"resourceId\":\"$GRAPH_SP\",\"scope\":\"openid profile email\"}" -o none
+fi
+
 give_role() {  # user object id
   if az rest --method get --url "https://graph.microsoft.com/v1.0/servicePrincipals/$SP_ID/appRoleAssignedTo" \
        --query "value[?principalId=='$1'] | length(@)" -o tsv | grep -q '^[1-9]'; then

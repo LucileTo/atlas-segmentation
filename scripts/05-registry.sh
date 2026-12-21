@@ -13,6 +13,9 @@ LOC=francecentral
 RG_DATA=rg-atlas-data; RG_APP=rg-atlas-app; RG_MON=rg-atlas-monitor
 ACR=${ACR:-acratlaslt01}
 REPO=${REPO:-LucileTo/atlas-segmentation}
+# GitHub's OIDC subject now includes the immutable owner and repository IDs (a renamed or re-created
+# repository with the same name cannot reuse this trust). IDs from: gh api repos/$REPO --jq '.owner.id, .id'
+OIDC_SUBJECT=${OIDC_SUBJECT:-"repo:LucileTo@253714565/atlas-segmentation@1418767529:ref:refs/heads/main"}
 TAGS="project=atlas owner=team-atlas env=demo data-classification=health-pseudonymised"
 
 echo "== Provider"
@@ -30,7 +33,7 @@ GH_CLIENT=$(az identity show -g $RG_DATA -n id-atlas-github --query clientId -o 
 GH_PRINCIPAL=$(az identity show -g $RG_DATA -n id-atlas-github --query principalId -o tsv)
 az identity federated-credential create -g $RG_DATA --identity-name id-atlas-github -n github-main \
   --issuer https://token.actions.githubusercontent.com \
-  --subject "repo:$REPO:ref:refs/heads/main" \
+  --subject "$OIDC_SUBJECT" \
   --audiences api://AzureADTokenExchange -o none
 
 assign() {  # role, principal, scope (retries while a new identity propagates in Entra ID)

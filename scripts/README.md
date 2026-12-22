@@ -15,6 +15,7 @@ it creates or updates resources and never deletes anything.
 | `07-auth.sh` | Entra ID sign-in, Radiologist app role, assignment required, limited admin consent | 5.4 |
 | `08-queries.sh` | Saved KQL queries (category ATLAS) | 6.2 |
 | `09-private-network.sh` | NSGs on both subnets, private endpoint and private DNS zone for the weights (`prepare`), public access switched off (`lock`), temporary opening for one IP (`open-ip`) | 7.1, 7.2 |
+| `10-defender.sh` | Microsoft Defender for Cloud: `on` (Defender CSPM + Defender for Storage, free for 30 days), `off` (**before 20 January 2027**), `status` (plans, secure score, recommendations) | 8.1, 8.2 |
 
 Usage:
 

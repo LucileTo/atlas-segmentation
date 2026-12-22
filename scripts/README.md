@@ -42,6 +42,10 @@ bash scripts/09-private-network.sh lock      # once the app has started and veri
 5. Commit the SHA-256 in `models/v2.sha256`. Write down who opened, when and why.
 
 Rules: no secret in any script, no patient image and no model weights in this repository
-(weights go to the private `models` container, through a GitHub release if needed).
+(weights only go to the private `models` container, see the upload procedure above; GitHub only holds their SHA-256).
+
+Known limit: the lock on `rg-atlas-data` also blocks the deletion of the private endpoint in `rg-atlas-app`
+(`ScopeLocked`, tested on 22 December 2026), so `az group delete` on `rg-atlas-app` fails. Do not try it with the lock
+in place: it leaves the endpoint in a "Failed" state. To rebuild the app only, use `06` and `07` and keep the network.
 
 Known limit: on the Azure free trial, alert e-mails are not delivered (alerts do fire and are visible in Azure Monitor → Alerts).

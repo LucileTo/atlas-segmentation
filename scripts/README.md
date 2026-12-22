@@ -10,6 +10,11 @@ it creates or updates resources and never deletes anything.
 | `02-storage.sh` | Storage account for the model weights (LRS, TLS 1.2, no anonymous access, no shared keys, versioning, 7-day soft delete) and private `models` container | 2.1 – 2.3 |
 | `03-team-access.sh` | Invites the second team member (B2B guest), Owner on the subscription, Storage Blob Data Contributor on `models`, adds her to alerts and budget | 0.3, 1.5, 1.6, 2.3 |
 | `04-platform.sh` | Log Analytics workspace (30 days), virtual network, Container Apps environment inside the VNet, user-assigned identity of the app (read-only on `models`), storage access logs | 5.1, 5.2, 6.1 |
+| `05-registry.sh` | Private container registry (ACR Basic), GitHub identity federated by OIDC (AcrPush), AcrPull for the app, registry logs | 4.2 |
+| `06-deploy-app.sh` | Container App `atlas-app`: image by digest, managed identity, weights checked by SHA-256, scale to zero | 5.3 |
+| `07-auth.sh` | Entra ID sign-in, Radiologist app role, assignment required, limited admin consent | 5.4 |
+| `08-queries.sh` | Saved KQL queries (category ATLAS) | 6.2 |
+| `09-private-network.sh` | NSGs on both subnets, private endpoint and private DNS zone for the weights (`prepare`), public access switched off (`lock`), temporary opening for one IP (`open-ip`) | 7.1, 7.2 |
 
 Usage:
 
@@ -18,7 +23,22 @@ ALERT_EMAIL=you@example.com bash scripts/01-governance.sh
 bash scripts/02-storage.sh
 MEMBER_EMAIL=... OWNER_EMAIL=... bash scripts/03-team-access.sh
 bash scripts/04-platform.sh
+bash scripts/05-registry.sh
+bash scripts/09-private-network.sh prepare   # before 06 when rebuilding: the app reads the weights through it
+bash scripts/06-deploy-app.sh
+bash scripts/07-auth.sh
+bash scripts/08-queries.sh
+bash scripts/09-private-network.sh lock      # once the app has started and verified the weights
 ```
+
+## Uploading new weights once the storage is locked (task 7.2)
+
+1. Find the public IP of the computer that will upload (search "what is my IP").
+2. Cloud Shell: `bash scripts/09-private-network.sh open-ip <IP>` and wait about a minute.
+3. Portal, from that computer: `statlasmodelslt01` → Containers → `models` → Upload, folder `v2`,
+   authentication "Microsoft Entra user account". Check the size, compute the SHA-256.
+4. Cloud Shell: `bash scripts/09-private-network.sh lock` (removes the IP rule, public access off again).
+5. Commit the SHA-256 in `models/v2.sha256`. Write down who opened, when and why.
 
 Rules: no secret in any script, no patient image and no model weights in this repository
 (weights go to the private `models` container, through a GitHub release if needed).

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ATLAS x Cloud - Phase 0.3 / 1.5 / 1.6 / 2.3: give the second team member access.
-# Invites her as a guest (B2B), makes her Owner of the subscription, gives her the data role
+# Invites her as a guest (B2B), makes her Contributor of the subscription (Owner until 24 Dec 2026, reduced after a
+# Defender for Cloud recommendation: she can manage resources, not access rights, locks or policies), gives her the data role
 # on the 'models' container, and adds her email to the deletion alerts and to the budget.
 # Safe to run again. Usage (Cloud Shell, Bash):
 #   MEMBER_EMAIL=... OWNER_EMAIL=... bash scripts/03-team-access.sh
@@ -31,8 +32,8 @@ assign () {  # role, scope - retried because a new guest takes a moment to be vi
   echo "Role '$1' FAILED"; return 1
 }
 
-echo "== 0.3 Owner on the subscription"
-assign "Owner" "/subscriptions/$SUB"
+echo "== 0.3 Contributor on the subscription"
+assign "Contributor" "/subscriptions/$SUB"
 
 echo "== 2.3 Storage Blob Data Contributor on the 'models' container"
 assign "Storage Blob Data Contributor" "$(az storage account show -n $SA -g rg-atlas-data --query id -o tsv)/blobServices/default/containers/models"

@@ -4,6 +4,7 @@
 #           Defender CSPM and Defender for Storage, without upload malware scanning (billed per GB)
 #   off     both paid plans back to Free. RUN THIS BEFORE 20 JANUARY 2027 (free for 30 days, then billed)
 #   status  every plan and its tier, score, open recommendations
+# 'on' also lets Azure create 6 'Defender ...' roles on the subscription: run 11-posture-fixes.sh roles afterwards.
 # Safe to run again. Usage (Cloud Shell, Bash):  bash scripts/10-defender.sh status
 set -eo pipefail
 SUB=$(az account show --query id -o tsv)

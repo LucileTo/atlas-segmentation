@@ -8,7 +8,7 @@ it creates or updates resources and never deletes anything.
 |---|---|---|
 | `01-governance.sh` | Resource groups (France Central) with tags, Azure Policy (allowed locations = France Central on the subscription, deny untagged resources on data/monitor groups, inherit tags on the app group), action group and deletion alerts, budget, CanNotDelete locks | 1.1 – 1.6 |
 | `02-storage.sh` | Storage account for the model weights (LRS, TLS 1.2, no anonymous access, no shared keys, versioning, 7-day soft delete) and private `models` container | 2.1 – 2.3 |
-| `03-team-access.sh` | Invites the second team member (B2B guest), Owner on the subscription, Storage Blob Data Contributor on `models`, adds her to alerts and budget | 0.3, 1.5, 1.6, 2.3 |
+| `03-team-access.sh` | Invites the second team member (B2B guest), Contributor on the subscription (Owner until 24 December 2026), Storage Blob Data Contributor on `models`, adds her to alerts and budget | 0.3, 1.5, 1.6, 2.3 |
 | `04-platform.sh` | Log Analytics workspace (30 days), virtual network, Container Apps environment inside the VNet, user-assigned identity of the app (read-only on `models`), storage access logs | 5.1, 5.2, 6.1 |
 | `05-registry.sh` | Private container registry (ACR Basic), GitHub identity federated by OIDC (AcrPush), AcrPull for the app, registry logs | 4.2 |
 | `06-deploy-app.sh` | Container App `atlas-app`: image by digest, managed identity, weights checked by SHA-256, scale to zero | 5.3 |
@@ -16,6 +16,7 @@ it creates or updates resources and never deletes anything.
 | `08-queries.sh` | Saved KQL queries (category ATLAS) | 6.2 |
 | `09-private-network.sh` | NSGs on both subnets, private endpoint and private DNS zone for the weights (`prepare`), public access switched off (`lock`), temporary opening for one IP (`open-ip`) | 7.1, 7.2 |
 | `10-defender.sh` | Microsoft Defender for Cloud: `on` (Defender CSPM + Defender for Storage, free for 30 days), `off` (**before 20 January 2027**), `status` (plans, secure score, recommendations) | 8.1, 8.2 |
+| `11-posture-fixes.sh` | Acts on the Defender findings: security contact (`contact`), two dated registry exemptions (`exemptions`), removal of 5 unused Defender roles (`roles`), second member from Owner to Contributor (`member`), `status` | 8.1, 8.2 |
 
 Usage:
 

@@ -17,7 +17,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-COPY app.py fetch_weights.py start.sh ./
+COPY app.py fetch_weights.py start.sh model-signing.pub.pem ./
 COPY .streamlit/ /app/.streamlit/
 COPY static/ /app/static/
 

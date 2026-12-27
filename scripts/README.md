@@ -42,6 +42,9 @@ bash scripts/09-private-network.sh lock      # once the app has started and veri
    authentication "Microsoft Entra user account". Check the size, compute the SHA-256.
 4. Cloud Shell: `bash scripts/09-private-network.sh lock` (removes the IP rule, public access off again).
 5. Commit the SHA-256 in `models/v2.sha256`. Write down who opened, when and why.
+6. Cloud Shell: `bash scripts/12-key-vault.sh sign <SHA-256>`, then commit the signature in `models/v2.sig`.
+   Signing stays manual on purpose: it means that a person approved these weights.
+7. Deploy with `06-deploy-app.sh`, setting `MODEL_BLOB`, `MODEL_SHA256` and `MODEL_SIGNATURE` for the new version.
 
 Rules: no secret in any script, no patient image and no model weights in this repository
 (weights only go to the private `models` container, see the upload procedure above; GitHub only holds their SHA-256).

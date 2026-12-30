@@ -29,7 +29,7 @@ def main():
     set_determinism(seed=42)
     
     # 1. Chemins des données
-    data_dir = "/work/imvia/in156281/datasets/atlas_dataset/train"
+    data_dir = "/beegfs/data/work/c-2iia/lt407392/dataset/atlas-train-dataset/train/"
     images_dir = os.path.join(data_dir, "imagesTr")
     labels_dir = os.path.join(data_dir, "labelsTr")
     

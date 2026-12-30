@@ -1,12 +1,12 @@
 #!/bin/ksh
 
 # Modify these variables to adapt the sh script to your ccub accout and workgroup
-USER_NAME=in156281
-GROUP_NAME=imvia
+USER_NAME=lt407392
+GROUP_NAME=c-2iia
 
 # modify theses variables according to your project directory name and virtual environment directory name
-PROJECT_NAME=atlas
-VENV_SUBFOLDER=atlas
+PROJECT_NAME=projet_name
+VENV_SUBFOLDER=projet_name
 PYTHON_SITE_PACKAGES_VERSION=3.9
 
 # This part should not be modified

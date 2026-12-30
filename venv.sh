@@ -22,6 +22,6 @@ module load python
 mkdir -p "$(dirname "$VENV_DIR")"
 python3 -m venv "$VENV_DIR"
 source "$VENV_DIR/bin/activate"
-pip3 install --prefix="$VENV_DIR" -r requirements.txt
+pip3 install --only-binary=:all: --prefix="$VENV_DIR" -r requirements.txt
 export PYTHONPATH="$VENV_DIR/lib/python$PYTHON_SITE_PACKAGES_VERSION/site-packages:$PYTHONPATH"
 pip3 list

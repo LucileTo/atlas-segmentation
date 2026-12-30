@@ -5,8 +5,8 @@ USER_NAME=lt407392
 GROUP_NAME=c-2iia
 
 # modify theses variables according to your project directory name and virtual environment directory name
-PROJECT_NAME=projet_name
-VENV_SUBFOLDER=projet_name
+PROJECT_NAME=atlas-segmentation
+VENV_SUBFOLDER=atlas-segmentation
 PYTHON_SITE_PACKAGES_VERSION=3.9
 
 # This part should not be modified

@@ -12,7 +12,7 @@ set -eo pipefail
 
 RG_APP=rg-atlas-app; APP=atlas-app; ENV=cae-atlas
 ACR=acratlaslt01
-IMAGE=${IMAGE:-acratlaslt01.azurecr.io/atlas-app@sha256:001a56acfd3137d7b9da83c5c670dd49f04efe1fcdc50c8bb20417e4555b5581}
+IMAGE=${IMAGE:-acratlaslt01.azurecr.io/atlas-app@sha256:a4c536610ac2868c6a2a4830a06eaef8bac4235a02456527a2ef9dc6cc89631a}
 SA=statlasmodelslt01
 MODEL_BLOB=${MODEL_BLOB:-"v1/ATLAS_nnUNet_Fold1_Epoch60(1).zip"}
 MODEL_SHA256=${MODEL_SHA256:-b89e8aba37917549e3c26edc887214e293060f56f1e6546c4c33a417fda1d0a7}

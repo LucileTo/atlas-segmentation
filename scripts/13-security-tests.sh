@@ -5,7 +5,7 @@
 #             The first password is random and never shown: set a new one in the portal
 #             (Entra ID > Users > the account > Reset password).
 #   owner     tests that need no test account: anonymous visitor, HTTP, the two policies
-#   operator  run in a Cloud Shell signed in as operator.test: weights, data group, app group
+#   operator  run in a Cloud Shell signed in as operator.test: read-only tests: weights, data group, app group
 # Expected refusals: a test passes only if the refusal is the expected one.
 set -o pipefail
 RG_APP=rg-atlas-app; RG_DATA=rg-atlas-data; SA=statlasmodelslt01; REG=atlas-app; LOC=francecentral
@@ -60,7 +60,6 @@ operator)
   date -u; az account show --query user.name -o tsv
   [ "$(az group show -n $RG_APP --query name -o tsv 2>/dev/null)" = $RG_APP ] && ok "Can see $RG_APP (own work)" || ko "Cannot see $RG_APP"
   refused "Read the data group" "AuthorizationFailed" az group show -n $RG_DATA -o none
-  refused "Delete the data group" "AuthorizationFailed" az group delete -n $RG_DATA --yes
   if az storage blob list --account-name $SA -c models --auth-mode login -o none 2>/tmp/e; then ko "List the weights: accepted"
   else ok "List the weights: refused"; head -c 300 /tmp/e; echo; fi
   ;;

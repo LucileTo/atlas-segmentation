@@ -16,12 +16,15 @@ IMAGE=${IMAGE:-acratlaslt01.azurecr.io/atlas-app@sha256:001a56acfd3137d7b9da83c5
 SA=statlasmodelslt01
 MODEL_BLOB=${MODEL_BLOB:-"v1/ATLAS_nnUNet_Fold1_Epoch60(1).zip"}
 MODEL_SHA256=${MODEL_SHA256:-b89e8aba37917549e3c26edc887214e293060f56f1e6546c4c33a417fda1d0a7}
+# Signature of that SHA-256, made with Azure Key Vault (12-key-vault.sh). Not a secret.
+MODEL_SIGNATURE=${MODEL_SIGNATURE:-$(cat "$(dirname "$0")/../models/v1.sig" 2>/dev/null || true)}
+[ -n "$MODEL_SIGNATURE" ] || { echo "No signature: run 12-key-vault.sh sign first"; exit 1; }
 TAGS="project=atlas owner=team-atlas env=demo data-classification=health-pseudonymised"
 az config set extension.use_dynamic_install=yes_without_prompt -o none 2>/dev/null || true
 
 ID_RES=$(az identity show -g $RG_APP -n id-atlas-api --query id -o tsv)
 ID_CLIENT=$(az identity show -g $RG_APP -n id-atlas-api --query clientId -o tsv)
-ENV_VARS=(STORAGE_ACCOUNT=$SA "MODEL_BLOB=$MODEL_BLOB" MODEL_SHA256=$MODEL_SHA256 AZURE_CLIENT_ID=$ID_CLIENT
+ENV_VARS=(STORAGE_ACCOUNT=$SA "MODEL_BLOB=$MODEL_BLOB" MODEL_SHA256=$MODEL_SHA256 "MODEL_SIGNATURE=$MODEL_SIGNATURE" AZURE_CLIENT_ID=$ID_CLIENT
           MODEL_VERSION=v1 MODEL_FOLDS=1 CHECKPOINT_NAME=checkpoint_latest.pth USE_MIRRORING=false
           REQUIRED_ROLE=Radiologist)
 

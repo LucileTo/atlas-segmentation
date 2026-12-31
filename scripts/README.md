@@ -17,6 +17,7 @@ it creates or updates resources and never deletes anything.
 | `09-private-network.sh` | NSGs on both subnets, private endpoint and private DNS zone for the weights (`prepare`), public access switched off (`lock`), temporary opening for one IP (`open-ip`) | 7.1, 7.2 |
 | `10-defender.sh` | Microsoft Defender for Cloud: `on` (Defender CSPM + Defender for Storage, free for 30 days), `off` (**before 20 January 2027**), `status` (plans, secure score, recommendations) | 8.1, 8.2 |
 | `11-posture-fixes.sh` | Acts on the Defender findings: security contact (`contact`), two dated registry exemptions (`exemptions`), removal of 5 unused Defender roles (`roles`), second member from Owner to Contributor (`member`), `status` | 8.1, 8.2 |
+| `12-key-vault.sh` | Azure Key Vault with one RSA key that signs the SHA-256 of the weights: `create`, `sign <sha256>`, `status`. The private key never leaves the vault; the app checks the signature with the public key | 7.3 |
 
 Usage:
 
@@ -41,6 +42,9 @@ bash scripts/09-private-network.sh lock      # once the app has started and veri
    authentication "Microsoft Entra user account". Check the size, compute the SHA-256.
 4. Cloud Shell: `bash scripts/09-private-network.sh lock` (removes the IP rule, public access off again).
 5. Commit the SHA-256 in `models/v2.sha256`. Write down who opened, when and why.
+6. Cloud Shell: `bash scripts/12-key-vault.sh sign <SHA-256>`, then commit the signature in `models/v2.sig`.
+   Signing stays manual on purpose: it means that a person approved these weights.
+7. Deploy with `06-deploy-app.sh`, setting `MODEL_BLOB`, `MODEL_SHA256` and `MODEL_SIGNATURE` for the new version.
 
 Rules: no secret in any script, no patient image and no model weights in this repository
 (weights only go to the private `models` container, see the upload procedure above; GitHub only holds their SHA-256).

@@ -18,6 +18,7 @@ it creates or updates resources and never deletes anything.
 | `10-defender.sh` | Microsoft Defender for Cloud: `on` (Defender CSPM + Defender for Storage, free for 30 days), `off` (**before 20 January 2027**), `status` (plans, secure score, recommendations) | 8.1, 8.2 |
 | `11-posture-fixes.sh` | Acts on the Defender findings: security contact (`contact`), two dated registry exemptions (`exemptions`), removal of 5 unused Defender roles (`roles`), second member from Owner to Contributor (`member`), `status` | 8.1, 8.2 |
 | `12-key-vault.sh` | Azure Key Vault with one RSA key that signs the SHA-256 of the weights: `create`, `sign <sha256>`, `status`. The private key never leaves the vault; the app checks the signature with the public key | 7.3 |
+| `13-security-tests.sh` | Two test accounts with random passwords that are never shown (`accounts`), then the security tests: `owner` (anonymous visitor, HTTPS, policies) and `operator` (run while signed in as operator.test) | 0.5, 6.3 |
 
 Usage:
 
